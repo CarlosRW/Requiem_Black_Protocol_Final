@@ -11,9 +11,8 @@ public class Bala : MonoBehaviour
     private int danio;
     private GameObject duenio;
 
-    public void Inicializar(Vector2 direccion, float velocidad, int danio, GameObject duenio, float vida = -1f)
+    public void Inicializar(Vector2 direccion, float velocidad, int danio, GameObject duenio)
     {
-        if (vida > 0f) tiempoVida = vida;
         this.danio = danio;
         this.duenio = duenio;
         Rigidbody2D rb = GetComponent<Rigidbody2D>();
@@ -29,7 +28,7 @@ public class Bala : MonoBehaviour
         Salud salud = otro.GetComponentInParent<Salud>();
         if (salud != null && !otro.CompareTag("Player"))
         {
-            salud.RecibirDanio(danio, true);
+            salud.RecibirDanio(danio);
             Infectado infectado = otro.GetComponentInParent<Infectado>();
             if (infectado != null) infectado.Alertar(); // si le disparan, persigue al jugador
         }

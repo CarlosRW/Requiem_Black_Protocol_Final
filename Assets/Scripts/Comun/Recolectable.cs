@@ -30,9 +30,6 @@ public class Recolectable : MonoBehaviour
                 break;
         }
 
-        // Sonido y puntos por recoger
-        AudioJuego.Reproducir(Sonido.Recoger, 0.8f, tipo == Tipo.Botiquin ? 1.15f : 1f);
-        EstadoPartida.SumarPuntos(10);
         Destroy(gameObject);
     }
 }

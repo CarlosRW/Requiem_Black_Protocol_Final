@@ -37,23 +37,13 @@ public class Salud : MonoBehaviour
         AlCambiarSalud?.Invoke(SaludActual, saludMaxima);
     }
 
-    public void RecibirDanio(int cantidad) => RecibirDanio(cantidad, false);
-
-    /// <summary>
-    /// ignorarInvulnerabilidad = true lo usan las balas contra enemigos: así cada perdigón de la
-    /// escopeta y cada bala del subfusil cuentan (si no, solo contaría un impacto cada 0.5 s).
-    /// </summary>
-    public void RecibirDanio(int cantidad, bool ignorarInvulnerabilidad)
+    public void RecibirDanio(int cantidad)
     {
-        if (EstaMuerto || (!ignorarInvulnerabilidad && Time.time < tiempoInvulnerable)) return;
+        if (EstaMuerto || Time.time < tiempoInvulnerable) return;
 
         SaludActual = Mathf.Max(SaludActual - cantidad, 0);
         tiempoInvulnerable = Time.time + invulnerabilidadTrasGolpe;
         AlCambiarSalud?.Invoke(SaludActual, saludMaxima);
-
-        // Sonido del golpe: distinto si el herido es el jugador
-        if (CompareTag("Player")) AudioJuego.Reproducir(Sonido.DanioJugador);
-        else AudioJuego.Reproducir(Sonido.Impacto, 0.55f);
 
         if (spriteRenderer != null)
         {
@@ -63,21 +53,6 @@ public class Salud : MonoBehaviour
         }
 
         if (EstaMuerto) AlMorir?.Invoke();
-    }
-
-    /// <summary>Cambia la vida máxima (variantes de infectado y jefe) y la llena.</summary>
-    public void ConfigurarMaxima(int maxima)
-    {
-        saludMaxima = maxima;
-        SaludActual = maxima;
-        AlCambiarSalud?.Invoke(SaludActual, saludMaxima);
-    }
-
-    /// <summary>Cambia el color base del sprite (el parpadeo de daño vuelve a este color).</summary>
-    public void FijarColorBase(Color color)
-    {
-        colorOriginal = color;
-        if (spriteRenderer != null) spriteRenderer.color = color;
     }
 
     public void Curar(int cantidad)

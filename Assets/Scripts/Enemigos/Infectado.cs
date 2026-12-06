@@ -29,10 +29,6 @@ public class Infectado : MonoBehaviour
     [SerializeField] private GameObject[] posiblesDrops;
     [Range(0f, 1f)][SerializeField] private float probabilidadDrop = 0.3f;
 
-    /// <summary>Otros scripts (jefe) lo usan para controlar la velocidad o detener la IA normal.</summary>
-    public float MultiplicadorVelocidad { get; set; } = 1f;
-    public bool Detenido { get; set; }
-
     private Rigidbody2D rb;
     private Salud salud;
     private Transform jugador;
@@ -49,7 +45,6 @@ public class Infectado : MonoBehaviour
         rb.freezeRotation = true;
         salud = GetComponent<Salud>();
         salud.AlMorir.AddListener(Morir);
-        if (GetComponent<BarraVidaEnemigo>() == null) gameObject.AddComponent<BarraVidaEnemigo>(); // barra de vida
         semilla = Random.value * 100f;
     }
 
@@ -61,7 +56,7 @@ public class Infectado : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (salud.EstaMuerto || Detenido) return;
+        if (salud.EstaMuerto) return;
 
         Vector2 direccion;
         float velocidad;
@@ -97,7 +92,7 @@ public class Infectado : MonoBehaviour
             direccion = (direccion + perpendicular * ruido * tambaleo).normalized;
         }
 
-        rb.velocity = direccion * velocidad * MultiplicadorVelocidad;
+        rb.velocity = direccion * velocidad;
         // La dirección del sprite (frente/espalda/lados) la maneja AnimadorDireccional.
     }
 
@@ -113,35 +108,6 @@ public class Infectado : MonoBehaviour
         }
     }
 
-    /// <summary>Ajusta al infectado por código (esbirros y jefe).</summary>
-    public void Configurar(float velPersecucion, int danio, float radioDet, float radioPerder, float entreAtaques)
-    {
-        velocidadPersecucion = velPersecucion;
-        danioContacto = danio;
-        radioDeteccion = radioDet;
-        radioPerderObjetivo = radioPerder;
-        tiempoEntreAtaques = entreAtaques;
-        posiblesDrops = null;
-    }
-
-    /// <summary>
-    /// Ajusta las estadísticas de una variante (Corredor, Bruto) SIN quitar el botín, a diferencia de
-    /// Configurar. Lo usa VariantesInfectado.
-    /// </summary>
-    public void AjustarVariante(float velPersecucion, int danio, float radioDet, float entreAtaques)
-    {
-        velocidadPersecucion = velPersecucion;
-        danioContacto = danio;
-        radioDeteccion = radioDet;
-        tiempoEntreAtaques = entreAtaques;
-    }
-
-    /// <summary>Puntos por eliminarlo: proporcionales a su vida máxima (Corredor 70, normal 110, Bruto 330).</summary>
-    public int Puntos => Mathf.Max(50, Mathf.RoundToInt(salud.SaludMaxima * 1.5f / 10f) * 10);
-
-    /// <summary>Quita el botín aleatorio (el jefe y sus esbirros no sueltan nada).</summary>
-    public void SinBotin() => posiblesDrops = null;
-
     // Si lo disparan desde lejos, se activa y va por el jugador
     public void Alertar() => persiguiendo = true;
 
@@ -149,10 +115,6 @@ public class Infectado : MonoBehaviour
     {
         rb.velocity = Vector2.zero;
         foreach (Collider2D c in GetComponents<Collider2D>()) c.enabled = false;
-
-        // Puntuación y sonido (sistema de puntuación del juego)
-        EstadoPartida.RegistrarBaja(Puntos);
-        AudioJuego.Reproducir(Sonido.MuerteInfectado, 0.8f, transform.localScale.x > 1.2f ? 0.75f : 1f);
 
         if (posiblesDrops != null && posiblesDrops.Length > 0 && Random.value <= probabilidadDrop)
             Instantiate(posiblesDrops[Random.Range(0, posiblesDrops.Length)], transform.position, Quaternion.identity);
