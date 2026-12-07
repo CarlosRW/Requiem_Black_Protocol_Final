@@ -12,6 +12,8 @@ public class JugadorDisparo : MonoBehaviour
     [SerializeField] private Bala prefabBala;
     [Tooltip("Punto desde donde salen las balas (hijo del pivote de apuntado).")]
     [SerializeField] private Transform puntoDisparo;
+    [SerializeField] private AudioClip sonidoDisparo;
+    private AudioSource audioSource;
 
     [Header("Arma")]
     [SerializeField] private string nombreArma = "Pistola M9-R";
@@ -38,6 +40,12 @@ public class JugadorDisparo : MonoBehaviour
     {
         movimiento = GetComponent<JugadorMovimiento>();
         salud = GetComponent<Salud>();
+
+        audioSource = GetComponent<AudioSource>();
+
+        if (audioSource == null)
+            audioSource = gameObject.AddComponent<AudioSource>();
+
         MunicionCargador = tamanioCargador;
     }
 
@@ -60,6 +68,12 @@ public class JugadorDisparo : MonoBehaviour
     {
         siguienteDisparo = Time.time + cadencia;
         MunicionCargador--;
+
+        if (sonidoDisparo != null)
+        {
+            audioSource.PlayOneShot(sonidoDisparo);
+        }
+
 
         Vector2 dir = movimiento.DireccionApuntado;
         Vector3 origen = puntoDisparo != null ? puntoDisparo.position : transform.position;
