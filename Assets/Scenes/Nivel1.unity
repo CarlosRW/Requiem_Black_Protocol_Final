@@ -99455,6 +99455,55 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1225126393584153129, guid: 5a9c0de862475d84a96c9009a13f399f, type: 3}
   m_PrefabInstance: {fileID: 1774539343}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1797697113
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1797697114}
+  - component: {fileID: 1797697115}
+  m_Layer: 0
+  m_Name: ControladorEstadisticas
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1797697114
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1797697113}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 54.92798, y: -21.061157, z: 2.178223}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1797697115
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1797697113}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4f38dbcb2de4184a8b74d06a8a39b59, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  enemigosTotales: 0
+  enemigosEliminados: 0
+  golpesRecibidos: 0
+  tiempoJugado: 0
+  partidaActiva: 1
 --- !u!1001 &1814372259
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -100896,3 +100945,4 @@ SceneRoots:
   - {fileID: 1417470859}
   - {fileID: 1386999511}
   - {fileID: 1517284866}
+  - {fileID: 1797697114}
