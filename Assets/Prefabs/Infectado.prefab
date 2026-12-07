@@ -196,6 +196,7 @@ MonoBehaviour:
   posiblesDrops:
   - {fileID: 7766282238495558439, guid: 3d4c553d1746b0245ba2549adfd00b4c, type: 3}
   - {fileID: 5608737846073992689, guid: f7173302626312f4eb404cc621e1d09e, type: 3}
+  posiblesDrops: []
   probabilidadDrop: 0.3
 --- !u!114 &8243479646186644623
 MonoBehaviour:
@@ -240,6 +241,9 @@ MonoBehaviour:
   probPowerUp: 0.187
   probMunicion: 0.3
   probBotiquin: 0.25
+  probPowerUp: 0.1
+  probMunicion: 0.2
+  probBotiquin: 0.15
   prefabsPowerUps:
   - {fileID: 8146309851768692356, guid: f1f83d72f79b72e48b4a12c8455dc025, type: 3}
   - {fileID: 8146309851768692356, guid: 16fa191497378ac49b15f4b3bb205efc, type: 3}
