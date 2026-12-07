@@ -25,8 +25,30 @@ public class EstadisticasJuego : MonoBehaviour
 
     void Update()
     {
-        if (partidaActiva)
+        if (partidaActiva && Time.timeScale > 0f)
+        {
             tiempoJugado += Time.deltaTime;
+        }
+    }
+
+    public void RegistrarEnemigoGenerado(int cantidad = 1)
+    {
+        enemigosTotales += cantidad;
+    }
+
+    public void RegistrarEnemigoEliminado()
+    {
+        enemigosEliminados++;
+    }
+
+    public void RegistrarGolpeRecibido(int cantidad = 1)
+    {
+        golpesRecibidos += cantidad;
+    }
+
+    public void FinalizarPartida()
+    {
+        partidaActiva = false;
     }
 
     public void ReiniciarEstadisticas()
