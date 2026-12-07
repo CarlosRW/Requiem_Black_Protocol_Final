@@ -237,3 +237,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1588c5448d8fe8c4aa1aedb4405d7cd1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  probPowerUp: 0.187
+  probMunicion: 0.3
+  probBotiquin: 0.25
+  prefabsPowerUps:
+  - {fileID: 8146309851768692356, guid: f1f83d72f79b72e48b4a12c8455dc025, type: 3}
+  - {fileID: 8146309851768692356, guid: 16fa191497378ac49b15f4b3bb205efc, type: 3}
+  - {fileID: 8146309851768692356, guid: 578c2f8ac32aa6148be0dd1e13500553, type: 3}
+  prefabMunicion: {fileID: 7766282238495558439, guid: 3d4c553d1746b0245ba2549adfd00b4c, type: 3}
+  prefabBotiquin: {fileID: 5608737846073992689, guid: f7173302626312f4eb404cc621e1d09e, type: 3}
