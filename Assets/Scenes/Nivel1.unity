@@ -759,7 +759,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0, b: 0, a: 0.392}
+  m_Color: {r: 0, g: 0, b: 0, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -99184,6 +99184,61 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5a9c0de862475d84a96c9009a13f399f, type: 3}
+--- !u!1 &1718006705
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1718006706}
+  - component: {fileID: 1718006707}
+  m_Layer: 0
+  m_Name: AudioManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1718006706
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1718006705}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 426.95117, y: 173.64734, z: -0.43888533}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1718006707
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1718006705}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9b7e3d7bfbf6284ab3eed9afae2486e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  fuenteMusica: {fileID: 0}
+  fuenteSFX: {fileID: 0}
+  musicaGeneral: {fileID: 8300000, guid: 03582d185f3221a4b95dffff81bdbc7b, type: 3}
+  musicaVictoria: {fileID: 8300000, guid: 2eae895f3153233488cd21256455bb98, type: 3}
+  musicaGameOver: {fileID: 8300000, guid: 7f85f9bb633d9be4794f5d1ae1fff097, type: 3}
+  sfxVictoria: {fileID: 8300000, guid: 2eae895f3153233488cd21256455bb98, type: 3}
+  sfxGameOver: {fileID: 8300000, guid: 7f85f9bb633d9be4794f5d1ae1fff097, type: 3}
+  sfxDisparo: {fileID: 0}
+  sfxDanoJugador: {fileID: 0}
+  sfxMuerteEnemigo: {fileID: 0}
+  sfxPowerUp: {fileID: 0}
 --- !u!1 &1736445740
 GameObject:
   m_ObjectHideFlags: 0
@@ -100807,6 +100862,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7536134400890758171, guid: a2f39f138bee9144fbedb49e20239d6b, type: 3}
+      propertyPath: m_Color.a
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -100946,3 +101005,4 @@ SceneRoots:
   - {fileID: 1386999511}
   - {fileID: 1517284866}
   - {fileID: 1797697114}
+  - {fileID: 1718006706}
